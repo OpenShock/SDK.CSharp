@@ -1,0 +1,6 @@
+{
+  "host": "de1-gateway.openshock.app",
+  "port": 8443,
+  "pathPrefix": "/gateway",
+  "country": "DE"
+}

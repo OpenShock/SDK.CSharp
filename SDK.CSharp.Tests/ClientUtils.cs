@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Net.Mime;
 using System.Text;
+using System.Text.Json;
 
 namespace OpenShock.SDK.CSharp.Tests;
 
@@ -35,6 +36,21 @@ public static class ClientUtils
         {
             Content = new StringContent(json, Encoding.UTF8, contentType)
         };
+    }
+
+    public static HttpResponseMessage RespondProblem(string type, HttpStatusCode statusCode, Guid? shockerId = null)
+    {
+        var problem = new Dictionary<string, object?>
+        {
+            ["type"] = type,
+            ["title"] = $"{type} title",
+            ["status"] = (int)statusCode,
+            ["detail"] = $"{type} detail",
+            ["requestId"] = "test-request-id"
+        };
+        if (shockerId != null) problem["shockerId"] = shockerId;
+
+        return RespondJson(JsonSerializer.Serialize(problem), statusCode, MediaTypeNames.Application.ProblemJson);
     }
 
     public static async Task<HttpResponseMessage> RespondJsonFile(string path,

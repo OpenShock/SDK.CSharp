@@ -1,0 +1,10 @@
+{
+  "message": "OpenShock",
+  "data": {
+    "version": "3.4.0",
+    "commit": "a1b2c3d4e5f6",
+    "currentTime": "2026-09-10T12:00:00+00:00",
+    "frontendUrl": "https://openshock.app",
+    "shortLinkUrl": "https://openshock.to"
+  }
+}
