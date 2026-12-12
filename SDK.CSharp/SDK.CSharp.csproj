@@ -16,6 +16,6 @@
         <PackageReference Include="System.Collections.Immutable" Version="11.0.0" />
         <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0"/>
         <PackageReference Include="System.Net.Http.Json" Version="11.0.0" />
-        <PackageReference Include="System.Text.Json" Version="11.0.0" />
+        <PackageReference Include="System.Text.Json" Version="11.0.1" />
     </ItemGroup>
 </Project>
