@@ -30,7 +30,7 @@ public sealed class LiveControlAutoDemo : IExample
         
         var liveControlClient = new OpenShockLiveControlClient(_config.Hub.Value, _config.ApiToken, apiClient, _loggerFactory);
 
-        await using var stateSub = await liveControlClient.State.Updated.SubscribeAsync(state =>
+        using var stateSub = liveControlClient.State.Updated.Subscribe(state =>
         {
             Console.WriteLine($"Live control client state updated: {state}");
             return Task.CompletedTask;

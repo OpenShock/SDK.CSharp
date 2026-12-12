@@ -35,44 +35,44 @@ public sealed class HubDemo : IExample
             }
         });
         
-        await using var onWelcomeSub = await openshockSignalrHub.OnWelcome.SubscribeAsync(async connectionId =>
+        using var onWelcomeSub = openshockSignalrHub.OnWelcome.Subscribe(async connectionId =>
         {
             Console.WriteLine($"OnWelcome to OpenShock Hub with connection ID: {connectionId}");
             await Task.Delay(10000);
         });
         
-        await using var onConnectedSub = await openshockSignalrHub.OnConnected.SubscribeAsync(hubId =>
+        using var onConnectedSub = openshockSignalrHub.OnConnected.Subscribe(hubId =>
         {
             Console.WriteLine($"OnConnected to OpenShock Hub with ID: {hubId}");
             return Task.CompletedTask;
         });
         
-        await using var onReconnected = await openshockSignalrHub.OnReconnected.SubscribeAsync(hubId =>
+        using var onReconnected = openshockSignalrHub.OnReconnected.Subscribe(hubId =>
         {
             Console.WriteLine($"OnReconnected from OpenShock Hub with ID: {hubId}");
             return Task.CompletedTask;
         });
         
-        await using var onReconnectingSub = await openshockSignalrHub.OnReconnecting.SubscribeAsync(exception =>
+        using var onReconnectingSub = openshockSignalrHub.OnReconnecting.Subscribe(exception =>
         {
             Console.WriteLine($"OnReconnecting to OpenShock Hub due to: {exception?.Message}");
             return Task.CompletedTask;
         });
         
         
-        await using var onLogSub = await openshockSignalrHub.OnLog.SubscribeAsync(logEvent =>
+        using var onLogSub = openshockSignalrHub.OnLog.Subscribe(logEvent =>
         {
             Console.WriteLine($"OnLog: {logEvent}");
             return Task.CompletedTask;
         });
         
-        await using var onHubUpdateSub = await openshockSignalrHub.OnHubUpdate.SubscribeAsync(hubUpdateEventArgs =>
+        using var onHubUpdateSub = openshockSignalrHub.OnHubUpdate.Subscribe(hubUpdateEventArgs =>
         {
             Console.WriteLine($"OnHubUpdate: {hubUpdateEventArgs}");
             return Task.CompletedTask;
         });
         
-        await using var onHubStatusSub = await openshockSignalrHub.OnHubStatus.SubscribeAsync(hubOnlineStates =>
+        using var onHubStatusSub = openshockSignalrHub.OnHubStatus.Subscribe(hubOnlineStates =>
         {
             Console.WriteLine($"OnHubStatus: {string.Join(", ", hubOnlineStates)}");
             return Task.CompletedTask;

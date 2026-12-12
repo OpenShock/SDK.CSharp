@@ -15,7 +15,7 @@ public sealed class TestAsyncUtilities
     {
         var variable = new AsyncUpdatableVariable<int>(1);
         var notified = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
-        await using var subscription = await variable.Updated.SubscribeAsync(value =>
+        using var subscription = variable.Updated.Subscribe(value =>
         {
             notified.TrySetResult(value);
             return Task.CompletedTask;
@@ -32,7 +32,7 @@ public sealed class TestAsyncUtilities
     {
         var variable = new AsyncUpdatableVariable<int>(1);
         var notifications = 0;
-        await using var subscription = await variable.Updated.SubscribeAsync(value =>
+        using var subscription = variable.Updated.Subscribe(value =>
         {
             Interlocked.Increment(ref notifications);
             return Task.CompletedTask;

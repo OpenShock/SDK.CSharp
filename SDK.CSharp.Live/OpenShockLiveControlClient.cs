@@ -109,7 +109,7 @@ public sealed class OpenShockLiveControlClient : IOpenShockLiveControlClient, IA
             new JsonWebsocketClient<LiveControlModels.BaseResponse<LiveResponseType>, BaseRequest<LiveRequestType>>(uri,
                 websocketClientOptions);
 
-        _onMessageSubscription = _jsonWebsocketClient.OnMessage.SubscribeAsync(HandleMessage).AsTask().Result;
+        _onMessageSubscription = _jsonWebsocketClient.OnMessage.Subscribe(HandleMessage);
     }
 
     /// <summary>
@@ -134,7 +134,7 @@ public sealed class OpenShockLiveControlClient : IOpenShockLiveControlClient, IA
         _jsonWebsocketClient =
             new JsonWebsocketClient<LiveControlModels.BaseResponse<LiveResponseType>, BaseRequest<LiveRequestType>>(
                 ConnectHook, websocketClientOptions);
-        _onMessageSubscription = _jsonWebsocketClient.OnMessage.SubscribeAsync(HandleMessage).AsTask().Result;
+        _onMessageSubscription = _jsonWebsocketClient.OnMessage.Subscribe(HandleMessage);
     }
 
     private async Task<OneOf<WebsocketConnectOptions, Error>> ConnectHook()
@@ -395,7 +395,7 @@ public sealed class OpenShockLiveControlClient : IOpenShockLiveControlClient, IA
         _dispose.Cancel();
 #endif
 
-        await _onMessageSubscription.DisposeAsync();
+        _onMessageSubscription.Dispose();
         await _jsonWebsocketClient.DisposeAsync();
         await _onDispose.InvokeAsyncParallel();
     }
@@ -428,7 +428,7 @@ public sealed class OpenShockLiveControlClient : IOpenShockLiveControlClient, IA
             }, TaskContinuationOptions.OnlyOnFaulted);
 
     private readonly AsyncUpdatableVariable<ulong> _latency = new(0);
-    private readonly IAsyncDisposable _onMessageSubscription = null!;
+    private readonly IDisposable _onMessageSubscription = null!;
 
     public IAsyncUpdatable<ulong> Latency => _latency;
 }
